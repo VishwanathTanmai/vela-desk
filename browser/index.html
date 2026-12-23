@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#082e32" />
+    <title>Vela Desk Reader</title>
+    <link rel="icon" href="icon128.png" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="stylesheet" href="reader.css" />
+    <script defer src="reader.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./"><img src="icon128.png" alt="" width="42" />Vela Desk</a
+      ><button id="install" hidden>Install web app</button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>READER</small>
+          <h1>Listen to your text</h1>
+        </div>
+        <label class="file"
+          >Open .txt<input id="file" type="file" accept=".txt,text/plain"
+        /></label>
+      </div>
+      <section>
+        <div class="tools">
+          <button class="primary" id="play">▶ Read aloud</button
+          ><button id="stop" disabled>Stop</button
+          ><select id="rate" aria-label="Reading speed">
+            <option value=".75">0.75×</option>
+            <option value="1" selected>1× speed</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option></select
+          ><button id="size" aria-label="Change text size">Aa</button
+          ><button id="clear">Clear</button>
+        </div>
+        <textarea
+          id="text"
+          spellcheck="false"
+          maxlength="200000"
+          autocomplete="off"
+          aria-label="Reading text"
+          placeholder="Paste an article, notes or a draft here. You can also open a plain text file."
+        ></textarea>
+        <div class="tools">
+          <input
+            id="query"
+            type="search"
+            placeholder="Find in text"
+            aria-label="Find in text"
+          /><button id="find">Find next</button><span id="count">0 words</span>
+        </div>
+      </section>
+      <p id="status" role="status">Ready. Text stays in this tab.</p>
+      <details id="setup">
+        <summary>Install Vela Desk in your browser</summary>
+        <p>
+          Use the reader here with no download. To add it as an app, choose
+          Install web app above when available, or use your browser’s app
+          installation menu. Installing the web app does not grant access to
+          other tabs.
+        </p>
+        <h2>Chrome and Edge extension</h2>
+        <p>
+          For a page reader, download the extension ZIP and extract it. On a
+          personal computer that permits unpacked extensions, open
+          <code>chrome://extensions</code> or <code>edge://extensions</code>.
+          Turn on Developer mode, choose <strong>Load unpacked</strong> and
+          select the folder containing <code>manifest.json</code>. Keep the
+          folder in place. On managed devices, ask your administrator for
+          approval.
+        </p>
+        <p>
+          Select text on an ordinary webpage and click the extension icon, or
+          click it with no selection to read the main article. Browser settings
+          and protected pages restrict access.
+        </p>
+        <a class="file" href="VelaDesk-Reader.zip" download
+          >Download extension ZIP</a
+        >
+      </details>
+      <footer>
+        Vela Desk Reader 1.0 · Up to 200,000 characters. Uses local speech
+        voices only. No analytics, uploads or saved reading history. Clear the
+        text before closing a shared browser. Desktop control is unavailable in
+        this edition.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #061c20;
+  color: #e9fff9;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+header,
+main {
+  width: min(92%, 900px);
+  margin: auto;
+}
+header,
+.intro,
+.tools,
+header a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.intro {
+  justify-content: space-between;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid #265057;
+}
+header a {
+  font-weight: 700;
+  font-size: 21px;
+  text-decoration: none;
+  color: inherit;
+}
+.intro {
+  margin: 40px 0 22px;
+}
+small {
+  color: #72efc7;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(26px, 5vw, 46px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+h2 {
+  font-size: 19px;
+}
+section,
+details {
+  background: #0e3338;
+  border: 1px solid #285359;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.tools {
+  padding: 14px;
+  flex-wrap: wrap;
+}
+button,
+select,
+.file,
+input {
+  background: #19454a;
+  border: 1px solid #386167;
+  border-radius: 11px;
+  padding: 10px 14px;
+  color: inherit;
+  font: 600 15px system-ui;
+  cursor: pointer;
+}
+.file {
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.file:focus-within,
+:focus-visible {
+  outline: 3px solid #fac770;
+  outline-offset: 2px;
+}
+button:hover,
+.file:hover {
+  background: #23575b;
+}
+.primary,
+.primary:hover,
+#install {
+  background: #77f2ca;
+  color: #052b29;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  min-height: 260px;
+  height: 38vh;
+  background: #f8fffb;
+  color: #0a3032;
+  padding: clamp(18px, 4vw, 36px);
+  font:
+    19px/1.65 Georgia,
+    serif;
+  border: 0;
+}
+textarea:focus {
+  outline-offset: -4px;
+}
+#clear,
+#count {
+  margin-left: auto;
+}
+#query {
+  min-width: 120px;
+  width: 35%;
+  cursor: text;
+}
+#query::placeholder {
+  color: #bed7d6;
+}
+#status,
+#count,
+footer {
+  font-size: 14px;
+  color: #b2d5d2;
+}
+details {
+  padding: 18px 22px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #8bf4d3;
+}
+footer {
+  margin: 24px 0 48px;
+}
+code {
+  overflow-wrap: anywhere;
+}

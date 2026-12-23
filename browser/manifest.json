@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Vela Desk Reader",
+  "version": "1.0.0",
+  "description": "Open selected text or the current page in a searchable reader with on-device read-aloud.",
+  "permissions": ["activeTab", "scripting"],
+  "icons": { "128": "icon128.png" },
+  "action": {
+    "default_title": "Read this page with Vela Desk",
+    "default_icon": "icon128.png"
+  },
+  "background": { "service_worker": "extension.js" }
+}

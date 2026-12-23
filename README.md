@@ -24,6 +24,14 @@ gh attestation verify FILE --repo VishwanathTanmai/vela-desk --predicate-type ht
 
 Open your Downloads folder, find a button by number, or talk through a task while looking at the same screen as your AI. Vela Desk puts a command bar over the app you’re using. You can start with typed commands and connect a model later.
 
+## Browser reader
+
+[Download Vela Desk Reader for Chrome or Edge](https://raw.githubusercontent.com/VishwanathTanmai/vela-desk/main/browser/VelaDesk-Reader.zip) · [Review the source](browser/)
+
+This optional browser edition reads selected text or the main article in a separate tab. Search text, adjust its size or use an installed local speech voice. It does not control the desktop or run the desktop AI assistant.
+
+Extract the ZIP. On devices that allow unpacked extensions, open `chrome://extensions` or `edge://extensions`, enable Developer mode and choose **Load unpacked**. Select the folder containing `manifest.json`. Use the toolbar icon on a normal webpage. Managed devices may require administrator approval.
+
 ## Quick start
 
 1. Open Vela Desk. Press **Control + Space** or choose **Ask Vela Desk** from the menu bar or system tray.
