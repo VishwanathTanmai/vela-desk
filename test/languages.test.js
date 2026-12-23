@@ -219,7 +219,7 @@ test("translated contents links point to sections in the same guide", () => {
 });
 
 test("README animations and play previews link to their own players", () => {
-  for (const file of ["../../README.md", ...guides]) {
+  for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
@@ -243,9 +243,7 @@ test("translated READMEs keep installation, provider and support details current
         /https:\/\/github\.com\/VishwanathTanmai\/vela-desk\/releases\/download\/[^)\s"]+/g,
       ),
     );
-  const expected = downloads(
-    readFileSync(join(root, "../../README.md"), "utf8"),
-  );
+  const expected = downloads(readFileSync(join(root, guides[0]), "utf8"));
   assert.ok(expected.size > 0);
   const providers = {
     gemini: "Google AI Studio",
@@ -293,4 +291,20 @@ test("translated READMEs keep installation, provider and support details current
       );
     }
   }
+});
+
+test("Vela Desk README points to the installer workflow and every artifact", () => {
+  const read = (file) => readFileSync(join(root, "../..", file), "utf8");
+  const page = read("README.md");
+  assert.ok(
+    page.includes(
+      "https://github.com/VishwanathTanmai/vela-desk/actions/workflows/desktop.yml",
+    ),
+  );
+  const targets = [
+    ...read(".github/workflows/desktop.yml").matchAll(/target: ([a-z0-9-]+)/g),
+  ];
+  assert.equal(targets.length, 3);
+  for (const [, target] of targets)
+    assert.ok(page.includes("VelaDesk-" + target));
 });
