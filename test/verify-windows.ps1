@@ -8,7 +8,7 @@ $speech = 'resources\whisper\whisper-server.exe'
 
 function Get-AuthenticodeSignature([string]$LiteralPath) {
   $kind = Get-Content -LiteralPath $LiteralPath
-  $signer = [pscustomobject]@{ Subject = "Monstar Lab Pte Ltd" }
+  $signer = [pscustomobject]@{ Subject = "VishwanathTanmai" }
   if ($kind -eq 'Vendor') { $signer.Subject = "Microsoft Corporation" }
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
@@ -49,7 +49,7 @@ function Test-Launch([string]$Scenario, [string]$Failure) {
     $mock = [pscustomobject]@{
       HasExited = $false
       MainWindowHandle = [IntPtr]1
-      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'Opensky' }
+      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'Vela Desk' }
       Modules = @([pscustomobject]@{ FileName = if ($Scenario -eq 'WrongModule') { 'other' } else { $koffi } })
     }
     $mock | Add-Member ScriptMethod Refresh {}
@@ -88,7 +88,7 @@ try {
   [IO.Directory]::CreateDirectory((Join-Path $fixture (Split-Path $speech))) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\llama')) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\controls')) | Out-Null
-  foreach ($name in 'Opensky.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Opensky_wer.dll',
+  foreach ($name in 'Vela Desk.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Vela Desk_wer.dll',
                      'vk_swiftshader.dll', 'vulkan-1.dll', $speech,
                      'resources\whisper\whisper-server-compat.exe',
                      'resources\llama\llama-server.exe',
@@ -97,7 +97,7 @@ try {
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
   & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'Opensky.exe')
+  & $verify -Path (Join-Path $fixture 'Vela Desk.exe')
   Test-Launch 'Ready'
   if ($IsWindows) {
     Test-Launch 'BriefLock'
@@ -110,13 +110,13 @@ try {
   Test-Launch 'Block' 'event 3077'
   $nested = Join-Path $fixture 'resources\d3dcompiler_47.dll'
   Set-Content -LiteralPath $nested -Value 'Vendor'
-  Expect-Failure 'Monstar Lab.*d3dcompiler_47'
+  Expect-Failure 'VishwanathTanmai.*d3dcompiler_47'
   Remove-Item -LiteralPath $nested
   foreach ($name in $native, 'dxcompiler.dll', 'vk_swiftshader.dll') {
     $component = Join-Path $fixture $name
     foreach ($kind in 'Unsigned', 'Untimed', 'Vendor') {
       Set-Content -LiteralPath $component -Value $kind
-      Expect-Failure ('Monstar Lab.*' + [regex]::Escape((Split-Path $name -Leaf)))
+      Expect-Failure ('VishwanathTanmai.*' + [regex]::Escape((Split-Path $name -Leaf)))
     }
     Set-Content -LiteralPath $component -Value 'Valid'
   }
