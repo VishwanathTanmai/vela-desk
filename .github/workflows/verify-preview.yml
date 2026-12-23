@@ -16,8 +16,6 @@ jobs:
         include:
           - os: windows-2025
             package: windows-x64
-          - os: macos-15
-            package: mac-arm64
           - os: ubuntu-22.04
             package: linux-x64
     runs-on: ${{ matrix.os }}
@@ -38,11 +36,7 @@ jobs:
           cd dist
           for file in *; do
             grep -F "  $file" ../checks/0.9.11.sha256 > "$RUNNER_TEMP/hash"
-            if [[ "$RUNNER_OS" == macOS ]]; then
-              shasum -a 256 -c "$RUNNER_TEMP/hash"
-            else
-              sha256sum -c "$RUNNER_TEMP/hash"
-            fi
+            sha256sum -c "$RUNNER_TEMP/hash"
           done
       - name: Install and verify Windows startup and native module loading
         if: runner.os == 'Windows'
@@ -54,19 +48,6 @@ jobs:
           $app = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Vela Desk.exe" -File
           if (@($app).Count -ne 1) { throw "Expected one installation" }
           ./scripts/test-windows-launch.ps1 -Root $app.DirectoryName
-      - name: Verify disk image and launch Mac app
-        if: runner.os == 'macOS'
-        run: |
-          image=dist/VelaDesk-0.9.11-mac-arm64.dmg
-          hdiutil verify "$image"
-          hdiutil attach "$image" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/volume"
-          ditto "$RUNNER_TEMP/volume/Vela Desk.app" "$RUNNER_TEMP/Vela Desk.app"
-          hdiutil detach "$RUNNER_TEMP/volume"
-          cd "$RUNNER_TEMP"
-          codesign --verify --deep --strict --verbose=2 "Vela Desk.app"
-          open -n "Vela Desk.app"
-          sleep 20
-          pgrep -fx ".*Vela Desk.app/Contents/MacOS/Vela Desk"
       - name: Test AppImage and archive on X11 and simulated GNOME relaunch
         if: runner.os == 'Linux'
         env:

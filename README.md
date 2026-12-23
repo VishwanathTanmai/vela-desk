@@ -8,15 +8,23 @@ Open your Downloads folder, find a button by number, or talk through a task whil
 
 ## Download
 
-[Open the installer builds on GitHub Actions](https://github.com/VishwanathTanmai/vela-desk/actions/workflows/desktop.yml). Sign in to GitHub, open a successful run on **main**, then scroll to **Artifacts**. Download the ZIP for your computer and extract it first.
+**Vela Desk 0.9.11 · testing preview** · Maintained by Vishwanath Tanmai
 
-| Computer               | Artifact               | What to open                                                                                |
-| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------- |
-| Mac with Apple silicon | `VelaDesk-mac-arm64`   | Open the DMG and drag Vela Desk into Applications.                                          |
-| Windows x64            | `VelaDesk-windows-x64` | Run the installer ending in `Setup.exe`.                                                    |
-| Linux x64              | `VelaDesk-linux-x64`   | Mark the AppImage executable in file properties and open it, or extract the tar.gz archive. |
+| Platform            | Direct download                                                                                                                           | Installation                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Windows x64         | [Download Setup.exe](https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/VelaDesk-0.9.11-win-x64-Setup.exe) | Open the installer for your account.                          |
+| Linux x64           | [Download AppImage](https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/VelaDesk-0.9.11-linux-x64.AppImage) | Mark the file executable in Properties, then open it.         |
+| Linux x64 · archive | [Download tar.gz](https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/VelaDesk-0.9.11-linux-x64.tar.gz)     | Extract the archive and run the bundled `opensky` executable. |
 
-These are **test builds** without a verified publisher signature or Apple notarization. Your operating system may block them. Keep security protections enabled. If a build has expired, use the source instructions below.
+**Security notice.** Windows has no Authenticode publisher signature. The Mac preview is pending verification. Your system may warn or block installation. Keep protections enabled. Screen, microphone and accessibility prompts are expected when using those features.
+
+[SHA-256 checksums](https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/SHA256SUMS.txt) · [Signed verification bundle](https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/VelaDesk.sigstore.json) · [Build history](https://github.com/VishwanathTanmai/vela-desk/actions/workflows/desktop.yml)
+
+The repository signs an integrity statement covering the downloads. It identifies the GitHub workflow that checked the files. It does not establish operating-system publisher trust. To verify a download with the GitHub CLI, replace `FILE` with its path.
+
+```sh
+gh attestation verify FILE --repo VishwanathTanmai/vela-desk --predicate-type https://github.com/VishwanathTanmai/vela-desk/preview-integrity/v1
+```
 
 ## Quick start
 
@@ -58,11 +66,11 @@ The first launch downloads Electron. Run `npm run check` for formatting and auto
 
 Build on the target operating system. Mac and Windows builds compile native helpers and need CMake plus Xcode command-line tools or Visual Studio C++ Build Tools respectively. Allow network access for the pinned sources and model files.
 
-| Host              | Command                                             |
-| ----------------- | --------------------------------------------------- |
+| Host              | Command                                                                     |
+| ----------------- | --------------------------------------------------------------------------- |
 | Apple silicon Mac | `npm run dist -- --mac dmg --arm64 --config.mac.identity=- --publish never` |
-| Windows x64       | `npm run dist:win`                                  |
-| Linux x64         | `npm run dist:linux`                                |
+| Windows x64       | `npm run dist:win`                                                          |
+| Linux x64         | `npm run dist:linux`                                                        |
 
 Look in `dist/` for the finished packages. Maintainers can also select **Run workflow** in [Vela Desk installers](.github/workflows/desktop.yml) on GitHub Actions.
 

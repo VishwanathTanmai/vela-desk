@@ -301,10 +301,17 @@ test("Vela Desk README points to the installer workflow and every artifact", () 
       "https://github.com/VishwanathTanmai/vela-desk/actions/workflows/desktop.yml",
     ),
   );
-  const targets = [
-    ...read(".github/workflows/desktop.yml").matchAll(/target: ([a-z0-9-]+)/g),
-  ];
-  assert.equal(targets.length, 3);
-  for (const [, target] of targets)
-    assert.ok(page.includes("VelaDesk-" + target));
+  const entries = read("checks/0.9.11.sha256").trim().split("\n");
+  assert.equal(entries.length, 3);
+  for (const entry of entries) {
+    const [, file] = entry.split("  ");
+    assert.ok(
+      page.includes(
+        "https://github.com/VishwanathTanmai/vela-desk/releases/download/v0.9.11-preview.1/" +
+          file +
+          ")",
+      ),
+      file,
+    );
+  }
 });
