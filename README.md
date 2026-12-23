@@ -60,7 +60,7 @@ Build on the target operating system. Mac and Windows builds compile native help
 
 | Host              | Command                                             |
 | ----------------- | --------------------------------------------------- |
-| Apple silicon Mac | `npm run dist -- --mac dmg --arm64 --publish never` |
+| Apple silicon Mac | `npm run dist -- --mac dmg --arm64 --config.mac.identity=- --publish never` |
 | Windows x64       | `npm run dist:win`                                  |
 | Linux x64         | `npm run dist:linux`                                |
 

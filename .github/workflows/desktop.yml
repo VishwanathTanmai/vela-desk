@@ -14,7 +14,7 @@ jobs:
         include:
           - os: macos-15
             target: mac-arm64
-            command: npm run dist -- --mac dmg --arm64 --publish never
+            command: npm run dist -- --mac dmg --arm64 --config.mac.identity=- --publish never
           - os: windows-2025
             target: windows-x64
             command: npm run dist:win
@@ -34,7 +34,21 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: ${{ matrix.command }}
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ runner.os == 'macOS' && 'true' || 'false' }}
+      - name: Verify disk image and launch Mac app
+        if: runner.os == 'macOS'
+        run: |
+          images=(dist/*.dmg)
+          image="${images[0]}"
+          hdiutil verify "$image"
+          hdiutil attach "$image" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/volume"
+          ditto "$RUNNER_TEMP/volume/Vela Desk.app" "$RUNNER_TEMP/Vela Desk.app"
+          hdiutil detach "$RUNNER_TEMP/volume"
+          cd "$RUNNER_TEMP"
+          codesign --verify --deep --strict --verbose=2 "Vela Desk.app"
+          open -n "Vela Desk.app"
+          sleep 20
+          pgrep -x "Vela Desk"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: VelaDesk-${{ matrix.target }}
