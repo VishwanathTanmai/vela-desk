@@ -61,7 +61,7 @@ Build on the target operating system. Mac and Windows builds compile native help
 | Host              | Command                                             |
 | ----------------- | --------------------------------------------------- |
 | Apple silicon Mac | `npm run dist -- --mac dmg --arm64 --publish never` |
-| Windows x64       | `npm run dist -- --win nsis --x64 --publish never`  |
+| Windows x64       | `npm run dist:win`                                  |
 | Linux x64         | `npm run dist:linux`                                |
 
 Look in `dist/` for the finished packages. Maintainers can also select **Run workflow** in [Vela Desk installers](.github/workflows/desktop.yml) on GitHub Actions.
