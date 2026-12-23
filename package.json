@@ -4,7 +4,7 @@
   "version": "0.9.11",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "VishwanathTanmai and contributors",
+  "author": "Vishwanath Tanmai and contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -54,7 +54,7 @@
       "provider": "generic",
       "url": "https://github.com/VishwanathTanmai/vela-desk/releases/latest/download/",
       "publisherName": [
-        "VishwanathTanmai"
+        "Vishwanath Tanmai"
       ]
     },
     "mac": {

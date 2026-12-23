@@ -1,0 +1,52 @@
+name: Sign and publish verified preview files
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/preview-release.yml]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  preview:
+    if: github.repository == 'VishwanathTanmai/vela-desk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_REPO: VishwanathTanmai/vela-desk
+      TAG: v0.9.11-preview.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the tested binaries and verify the pinned digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
+          mkdir preview
+          gh run download 51276788634 -n VelaDesk-linux-x64 -D preview
+          gh run download 51276788634 -n VelaDesk-windows-x64 -D preview
+          cd preview
+          cp ../checks/0.9.11.sha256 SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Sign the installer digests via GitHub OIDC
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-checksums: preview/SHA256SUMS.txt
+          predicate-type: https://github.com/VishwanathTanmai/vela-desk/preview-integrity/v1
+          predicate: '{"version":"0.9.11-preview.1","windowsAndLinuxRun":"51276788634","verification":"SHA-256 matched committed preview manifest"}'
+      - name: Upload signed manifest and publish as prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cd preview
+          cp "$BUNDLE" VelaDesk.sigstore.json
+          gh release upload "$TAG" SHA256SUMS.txt VelaDesk.sigstore.json $(awk '{print $2}' SHA256SUMS.txt) --clobber
+          gh release edit "$TAG" --draft=false --prerelease --latest=false

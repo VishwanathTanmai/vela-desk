@@ -1,7 +1,7 @@
 # Verify one installer or a complete extracted Windows x64 package.
 param(
   [Parameter(Mandatory)][string]$Path,
-  [string]$Publisher = "VishwanathTanmai"
+  [string]$Publisher = "Vishwanath Tanmai"
 )
 $ErrorActionPreference = "Stop"
 

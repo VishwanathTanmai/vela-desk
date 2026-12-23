@@ -8,7 +8,7 @@ $speech = 'resources\whisper\whisper-server.exe'
 
 function Get-AuthenticodeSignature([string]$LiteralPath) {
   $kind = Get-Content -LiteralPath $LiteralPath
-  $signer = [pscustomobject]@{ Subject = "VishwanathTanmai" }
+  $signer = [pscustomobject]@{ Subject = "Vishwanath Tanmai" }
   if ($kind -eq 'Vendor') { $signer.Subject = "Microsoft Corporation" }
   $signer | Add-Member ScriptMethod GetNameInfo { $this.Subject }
   [pscustomobject]@{
@@ -110,13 +110,13 @@ try {
   Test-Launch 'Block' 'event 3077'
   $nested = Join-Path $fixture 'resources\d3dcompiler_47.dll'
   Set-Content -LiteralPath $nested -Value 'Vendor'
-  Expect-Failure 'VishwanathTanmai.*d3dcompiler_47'
+  Expect-Failure 'Vishwanath Tanmai.*d3dcompiler_47'
   Remove-Item -LiteralPath $nested
   foreach ($name in $native, 'dxcompiler.dll', 'vk_swiftshader.dll') {
     $component = Join-Path $fixture $name
     foreach ($kind in 'Unsigned', 'Untimed', 'Vendor') {
       Set-Content -LiteralPath $component -Value $kind
-      Expect-Failure ('VishwanathTanmai.*' + [regex]::Escape((Split-Path $name -Leaf)))
+      Expect-Failure ('Vishwanath Tanmai.*' + [regex]::Escape((Split-Path $name -Leaf)))
     }
     Set-Content -LiteralPath $component -Value 'Valid'
   }
