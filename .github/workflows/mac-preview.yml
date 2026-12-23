@@ -1,0 +1,48 @@
+name: Apple silicon preview verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac-preview.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run dist -- --mac dmg --arm64 --config.mac.identity=- --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ runner.os == 'macOS' && 'true' || 'false' }}
+      - name: Verify disk image and launch Mac app
+        if: runner.os == 'macOS'
+        run: |
+          images=(dist/*.dmg)
+          image="${images[0]}"
+          hdiutil verify "$image"
+          hdiutil attach "$image" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/volume"
+          ditto "$RUNNER_TEMP/volume/Vela Desk.app" "$RUNNER_TEMP/Vela Desk.app"
+          hdiutil detach "$RUNNER_TEMP/volume"
+          cd "$RUNNER_TEMP"
+          codesign --verify --deep --strict --verbose=2 "Vela Desk.app"
+          open -n "Vela Desk.app"
+          sleep 20
+          pgrep -x "Vela Desk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: VelaDesk-mac-arm64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            dist/*.dmg
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.tar.gz
