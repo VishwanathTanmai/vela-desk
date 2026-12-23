@@ -1,0 +1,79 @@
+name: Verify 0.9.11 preview installers
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-preview.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  launch:
+    if: github.repository == 'VishwanathTanmai/vela-desk' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            package: windows-x64
+          - os: macos-15
+            package: mac-arm64
+          - os: ubuntu-22.04
+            package: linux-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51276788634
+          name: VelaDesk-${{ matrix.package }}
+          path: dist
+      - name: Check each package before launch
+        shell: bash
+        run: |
+          cd dist
+          for file in *; do
+            grep -F "  $file" ../checks/0.9.11.sha256 > "$RUNNER_TEMP/hash"
+            if [[ "$RUNNER_OS" == macOS ]]; then
+              shasum -a 256 -c "$RUNNER_TEMP/hash"
+            else
+              sha256sum -c "$RUNNER_TEMP/hash"
+            fi
+          done
+      - name: Install and verify Windows startup and native module loading
+        if: runner.os == 'Windows'
+        run: |
+          $setup = Resolve-Path dist/VelaDesk-0.9.11-win-x64-Setup.exe
+          Get-AuthenticodeSignature $setup | Select-Object Status,StatusMessage
+          $proc = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          if ($proc.ExitCode) { throw "Installer failed" }
+          $app = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Vela Desk.exe" -File
+          if (@($app).Count -ne 1) { throw "Expected one installation" }
+          ./scripts/test-windows-launch.ps1 -Root $app.DirectoryName
+      - name: Verify disk image and launch Mac app
+        if: runner.os == 'macOS'
+        run: |
+          image=dist/VelaDesk-0.9.11-mac-arm64.dmg
+          hdiutil verify "$image"
+          hdiutil attach "$image" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/volume"
+          ditto "$RUNNER_TEMP/volume/Vela Desk.app" "$RUNNER_TEMP/Vela Desk.app"
+          hdiutil detach "$RUNNER_TEMP/volume"
+          cd "$RUNNER_TEMP"
+          codesign --verify --deep --strict --verbose=2 "Vela Desk.app"
+          open -n "Vela Desk.app"
+          sleep 20
+          pgrep -fx ".*Vela Desk.app/Contents/MacOS/Vela Desk"
+      - name: Test AppImage and archive on X11 and simulated GNOME relaunch
+        if: runner.os == 'Linux'
+        env:
+          OPENSKY_LINUX_SOURCE: ${{ github.repository }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libfuse2 xdotool openbox dbus-x11
+          chmod +x dist/*.AppImage
+          cd dist
+          bash ../scripts/verify-linux-launch.sh 0.9.11
